@@ -17,9 +17,9 @@ class Game:
 
         animations = {}
         animation_data = {
-            'idle': 10,
-            'run': 16,
-            'attack': 7,
+            'idle': 8,
+            'run': 8,
+            'attack': 11,
         }
 
         for anim_name, frame_count in animation_data.items():

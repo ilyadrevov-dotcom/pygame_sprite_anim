@@ -8,6 +8,9 @@ class Player(PhysicsObject):
         super().__init__(*groups)
         self.animator = animator
         self.image = self.animator.image
+        width = self.image.get_width()
+        height = self.image.get_height()
+        self.image = pygame.transform.scale(self.image, (int(width * 0.5), int(height * 0.5)))
         self.rect = self.image.get_rect(center=pos)
         self.direction = 1  # 1 - вправо, -1 - влево
         self.is_attacking = False
