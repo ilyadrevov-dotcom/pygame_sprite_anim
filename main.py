@@ -1,31 +1,19 @@
 import pygame
 import sys
+from player import Player
 
-class Player(pygame.sprite.Sprite):
-    def __init__(self, pos_x, pos_y):
-        super().__init__()
+def update(self):
+    if self.is_animating:
+        self.current_sprite += self.animation_speed
 
-        self.sprites = [pygame.image.load(f'src/enemy/attack/enemy_attack_{i}.png') for i in range(7)]
-        self.current_sprite = 0.0
-        self.animation_speed = 0.2
+        if self.current_sprite >= len(self.sprites):
+            self.current_sprite = 0
+            self.is_animating = False
+
         self.image = self.sprites[int(self.current_sprite)]
 
-        self.rect = self.image.get_rect()
-        self.rect.topleft = (pos_x, pos_y)
-        self.is_animating = False
-
-    def update(self):
-        if self.is_animating:
-            self.current_sprite += self.animation_speed
-
-            if self.current_sprite >= len(self.sprites):
-                self.current_sprite = 0
-                self.is_animating = False
-
-            self.image = self.sprites[int(self.current_sprite)]
-
-    def animate(self):
-        self.is_animating = True
+def animate(self):
+    self.is_animating = True
 
 
 pygame.init()
